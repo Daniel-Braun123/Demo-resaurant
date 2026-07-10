@@ -2,4 +2,6 @@
 /.next
 /out
 *.log
+*.tsbuildinfo
+.codex/
 .DS_Store

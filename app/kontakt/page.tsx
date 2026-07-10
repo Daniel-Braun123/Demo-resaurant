@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { OpenStatus } from "@/components/contact/OpenStatus";
+import { ConsentMap } from "@/components/contact/ConsentMap";
+import { RESTAURANT } from "@/data/config";
+import { OPENING_HOURS } from "@/data/opening-hours";
+export const metadata: Metadata = { title:"Kontakt & Anfahrt",description:"Adresse, Öffnungszeiten und Anfahrt zur Gaststätte Luciano." };
+export default function ContactPage(){return <><header className="page-hero page-shell contact-head"><div><p className="mono">KONTAKT & ANFAHRT</p><h1>Bis gleich in Nilkheim.</h1><p>Direkt an der Kleinen Schönbuschallee. Parkplätze finden Sie vor dem Haus und in den Seitenstraßen.</p></div><OpenStatus /></header><section className="page-shell contact-grid"><div className="contact-details"><a href={`https://www.openstreetmap.org/?mlat=${RESTAURANT.geo.lat}&mlon=${RESTAURANT.geo.lng}`} target="_blank" rel="noreferrer"><MapPin/><span>{RESTAURANT.address.street}<br/>{RESTAURANT.address.postalCode} {RESTAURANT.address.city}</span></a><a className="mono" href={`tel:${RESTAURANT.phoneHref}`}><Phone/><span>{RESTAURANT.phone}</span></a><a href={`mailto:${RESTAURANT.email}`}><Mail/><span>{RESTAURANT.email}</span></a><div className="hours"><h2>Öffnungszeiten</h2>{OPENING_HOURS.map(day=><div key={day.weekday}><span>{day.label}</span><span className="mono">{day.shifts.length?day.shifts.map(s=>`${s.from}–${s.to}`).join(" / "):"Ruhetag"}</span></div>)}</div></div><ConsentMap /></section><section className="section page-shell contact-note"><h2>Für Feiern rufen Sie am besten kurz an.</h2><p>Dann sprechen wir über Personen, Essen und ob der Nebenraum passt.</p></section></>}

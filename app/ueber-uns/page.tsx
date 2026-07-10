@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { STORY } from "@/data/story";
+import { Reveal } from "@/components/motion/Reveal";
+export const metadata: Metadata = { title:"Über uns",description:"Seit 2003 kocht Luciano in Nilkheim." };
+export default function AboutPage(){return <><header className="page-hero page-shell"><p className="mono">SEIT 2003</p><h1>Ein Ofen. Eine Familie. Viele lange Abende.</h1><p>Luciano kam mit Rezepten. Nilkheim brachte die Gäste. Dazwischen entstand eine Gaststätte, in der man sich kennt.</p></header><div className="story page-shell">{STORY.map((chapter,index)=><Reveal className="story-chapter" key={chapter.title}><div className="story-image"><Image src={chapter.image} alt={chapter.alt} fill sizes="(max-width:800px) 100vw, 50vw" /></div><div className="story-copy"><span className="story-year mono">{chapter.year}</span><h2>{chapter.title}</h2><p>{chapter.text}</p><small className="mono">{String(index+1).padStart(2,"0")} / {String(STORY.length).padStart(2,"0")}</small></div></Reveal>)}</div><section className="section page-shell about-end"><p className="mono">UND MORGEN?</p><h2>Dann machen wir den Ofen wieder an.</h2></section></>}
